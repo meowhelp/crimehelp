@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrimeHelp — SA-MP скрипт для админов</title>
+  <meta name="description" content="CrimeHelp — Lua скрипт для администрации SA-MP (Ghetto / Mafia / Bikers). Команды, наказания, логи, статистика, заметки." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=14" />
+  <script>
+    (function () {
+      document.addEventListener('contextmenu', function (e) {
+        var t = e.target && e.target.tagName;
+        if (!/^(INPUT|TEXTAREA|SELECT)$/i.test(t)) e.preventDefault();
+      });
+      document.addEventListener('keydown', function (e) {
+        var k = e.keyCode || e.which;
+        var t = e.target && e.target.tagName;
+        if (/^(INPUT|TEXTAREA|SELECT)$/i.test(t)) return;
+        var mod = e.ctrlKey || e.metaKey;
+        if (k === 123 || (mod && (k === 85 || k === 83 || k === 73 || k === 74)) ||
+            (mod && e.shiftKey && (k === 67 || k === 73 || k === 74 || k === 85))) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</head>
+<body>
+  <!-- ANIMATED LOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">
+        <span class="preloader-emblem">CH</span>
+        <span class="preloader-word">CRIME<span>HELP</span></span>
+      </div>
+      <div class="preloader-sub">SA-MP / MOONLOADER SCRIPT</div>
+      <div class="preloader-bar"><span></span></div>
+      <div class="preloader-text">Загрузка CrimeHelp...</div>
+    </div>
+  </div>
+
+  <div class="bg-noise"></div>
+  <div class="scanlines"></div>
+
+  <header class="topbar">
+    <a class="brand brand-logo" href="#home" data-route="home" aria-label="CrimeHelp">
+      <span class="brand-emblem" aria-hidden="true">
+        <span class="brand-emblem-core">CH</span>
+        <span class="brand-emblem-glow"></span>
+      </span>
+      <span class="brand-text">
+        <strong class="brand-word">CRIME<span>HELP</span></strong>
+        <small class="brand-tagline">SA-MP <i></i> MOONLOADER</small>
+      </span>
+    </a>
+
+    <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="mainNav">
+      <a href="#home" data-route="home" class="nav-link active">Главная</a>
+      <a href="#features" data-route="features" class="nav-link">Функции</a>
+      <a href="#download" data-route="download" class="nav-link">Скачать</a>
+      <a href="#faq" data-route="faq" class="nav-link">FAQ</a>
+      <a href="#news" data-route="news" class="nav-link">Новости</a>
+      <a href="#bugs" data-route="bugs" class="nav-link">Баг-трекер</a>
+      <a href="#stats" data-route="stats" class="nav-link">Статистика</a>
+      <a href="#team" data-route="team" class="nav-link">Команда</a>
+      <a href="#discussion" data-route="discussion" class="nav-link">Обсуждение</a>
+      <a href="#profile" data-route="profile" class="nav-link auth-only hidden">Профиль</a>
+      <a href="#admin" data-route="admin" class="nav-link admin-only hidden" id="adminNavLink">Админ</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="user-chip guest-only" id="guestChip">
+        <span class="dot"></span>
+        <span>Гость</span>
+      </div>
+
+      <button class="btn btn-ghost guest-only" id="openLoginBtn">Войти</button>
+      <button class="btn btn-primary guest-only" id="openRegisterBtn">Регистрация</button>
+
+      <button class="user-chip auth-only hidden user-chip-btn" id="userChipBtn" title="Открыть профиль">
+        <span class="user-chip-avatar" id="userChipAvatar">D</span>
+        <span class="user-chip-meta">
+          <span id="userChipName">User</span>
+          <small id="userChipRole">Role</small>
+        </span>
+      </button>
+      <button class="btn btn-ghost auth-only hidden" id="logoutBtn">Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <section class="hero" id="home">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80');"></div>
+          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1800&q=80');"></div>
+          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1800&q=80');"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-overlay-left"></div>
+          <div class="hero-overlay-bottom"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span class="hero-logo-lockup"><span class="mini-emblem">CH</span> SA-MP / MOONLOADER / ADMIN SCRIPT</span>
+          </div>
+
+          <p class="hero-kicker">Скрипт для администрации SA-MP</p>
+          <h1 class="hero-title">
+            <span class="hero-title-top">CRIMEHELP</span>
+            <span class="hero-title-main">ADMIN <span class="accent">SCRIPT</span></span>
+          </h1>
+          <p class="hero-subtitle">Для гетто, мафий и байкеров. Быстро. Удобно. По делу.</p>
+
+          <p class="hero-lead">
+            CrimeHelp — Lua-скрипт для MoonLoader, который помогает администрации быстрее работать в SA-MP:
+            команды фракций, наказания, логи, статистика, заметки и правила — в одном удобном меню.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" id="heroDownloadBtn" href="#download" data-route="download">Скачать</a>
+            <a class="btn btn-outline btn-lg" href="#features" data-route="features">Смотреть функции</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-value">v1.0.3</span>
+              <span class="stat-label">Текущая версия</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">RU / EN / UK</span>
+              <span class="stat-label">Язык интерфейса</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">Ghetto/Mafia/Bikers</span>
+              <span class="stat-label">Поддержка фракций</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="panel-glass wanted-card">
+            <div class="wanted-header">
+              <span>CRIMEHELP SCRIPT</span>
+              <span class="wanted-stars">★★★</span>
+            </div>
+            <div class="wanted-body">
+              <div class="wanted-title">КРАТКО О СКРИПТЕ</div>
+              <p class="wanted-text">Lua-скрипт для MoonLoader, который ускоряет работу администрации в SA-MP: команды, наказания, логи и статистика в одном меню.</p>
+              <div class="wanted-list">
+                <div class="wanted-row"><span>Платформа</span><strong>SA-MP / MoonLoader</strong></div>
+                <div class="wanted-row"><span>Тип</span><strong>Lua скрипт</strong></div>
+                <div class="wanted-row"><span>Язык</span><strong>RU / EN / UK</strong></div>
+              </div>
+              <p class="wanted-note">Авторы: <b>Drakon Drakons</b> и <b>Stanislav Ronin</b></p>
+            </div>
+          </div>
+        </aside>
+
+        <div class="hero-slider-dots" id="heroDots" aria-label="Слайды">
+          <button class="dot-btn active" data-slide="0"></button>
+          <button class="dot-btn" data-slide="1"></button>
+          <button class="dot-btn" data-slide="2"></button>
+        </div>
+      </section>
+
+      <div class="ticker">
+        <div class="ticker-track">
+          <span>CRIMEHELP</span><span class="sep">◆</span>
+          <span>SA-MP ADMIN SCRIPT</span><span class="sep">◆</span>
+          <span>GROVE / BALLAS / VAGOS / RIFA / AZTECAS</span><span class="sep">◆</span>
+          <span>RM / LCN / YAKUZA</span><span class="sep">◆</span>
+          <span>WARLOCK / Bandidos / Hells Angels</span><span class="sep">◆</span>
+          <span>LOGS • STATS • NOTES</span><span class="sep">◆</span>
+          <span>CRIMEHELP</span><span class="sep">◆</span>
+          <span>SA-MP ADMIN SCRIPT</span><span class="sep">◆</span>
+          <span>GROVE / BALLAS / VAGOS / RIFA / AZTECAS</span><span class="sep">◆</span>
+          <span>RM / LCN / YAKUZA</span><span class="sep">◆</span>
+          <span>WARLOCK / Bandidos / Hells Angels</span><span class="sep">◆</span>
+          <span>LOGS • STATS • NOTES</span><span class="sep">◆</span>
+        </div>
+      </div>
+
+      <section class="section section-dark">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">ДЛЯ КОГО СКРИПТ</p>
+              <h2 class="section-title">СДЕЛАНО ДЛЯ <span class="accent">АДМИНОВ</span></h2>
+              <p class="section-lead">CrimeHelp создан для работы с криминальными организациями: гетто, мафии и байкеры. Меньше рутины — быстрее действия.</p>
+            </div>
+          </div>
+
+          <div class="vibe-grid">
+            <article class="vibe-card vibe-card-large">
+              <div class="vibe-img" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=80');"></div>
+              <div class="vibe-overlay"></div>
+              <div class="vibe-content">
+                <span class="vibe-tag">ТАЧКИ</span>
+                <h3>Скорость и стиль</h3>
+                <p>SA-MP атмосфера, быстрые команды и удобный контроль.</p>
+              </div>
+            </article>
+
+            <article class="vibe-card">
+              <div class="vibe-img" style="background-image:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80');"></div>
+              <div class="vibe-overlay"></div>
+              <div class="vibe-content">
+                <span class="vibe-tag">ГОРОД</span>
+                <h3>Ночной город</h3>
+                <p>Лос-Сантос вайб для твоего скрипта.</p>
+              </div>
+            </article>
+
+            <article class="vibe-card">
+              <div class="vibe-img" style="background-image:url('https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1200&q=80');"></div>
+              <div class="vibe-overlay"></div>
+              <div class="vibe-content">
+                <span class="vibe-tag">УЛИЦЫ</span>
+                <h3>Гетто и банды</h3>
+                <p>Быстрые команды для Grove, Ballas, Vagos, Rifa, Aztecas.</p>
+              </div>
+            </article>
+
+            <article class="vibe-card">
+              <div class="vibe-img" style="background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80');"></div>
+              <div class="vibe-overlay"></div>
+              <div class="vibe-content">
+                <span class="vibe-tag">ПЕРСОНАЖИ</span>
+                <h3>Стиль и атмосфера</h3>
+                <p>Живой вайб, который подходит под криминальную тему SA-MP.</p>
+              </div>
+            </article>
+
+            <article class="vibe-card">
+              <div class="vibe-img" style="background-image:url('https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1200&q=80');"></div>
+              <div class="vibe-overlay"></div>
+              <div class="vibe-content">
+                <span class="vibe-tag">АДМИН РАБОТА</span>
+                <h3>Контроль ситуаций</h3>
+                <p>Наказания, логи и статистика — всё под рукой.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- FEATURES / FUNCTIONS -->
+    <section class="page" id="page-features">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">ФУНКЦИИ СКРИПТА</p>
+          <h2 class="section-title">ВСЁ, ЧТО УМЕЕТ <span class="accent">CRIMEHELP</span></h2>
+          <p class="section-lead">Скрипт для администрации SA-MP: гетто, мафии, байкеры, лидеры, логи и статистика. Всё собрано в одном меню.</p>
+        </div>
+      </section>
+
+      <section class="section section-darker">
+        <div class="container">
+          <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon">01</div><h3>Команды Ghetto</h3><p>Быстрые команды для Grove Street, The Rifa, Vagos, Aztecas, Ballas: 1/4, 2/4, 3/4, 4/4, варн, бан, неприезд.</p></div>
+            <div class="feature-card"><div class="feature-icon">02</div><h3>Команды Mafia</h3><p>Панель для Russian Mafia, La Cosa Nostra, Yakuza: захваты 1/2, 2/2 и наказания (варн/бан/неприезд).</p></div>
+            <div class="feature-card"><div class="feature-icon">03</div><h3>Команды Bikers</h3><p>Warlock MC, Bandidos MC, Hells Angels: быстрые кнопки 1/4–4/4 и наказания.</p></div>
+            <div class="feature-card"><div class="feature-icon">04</div><h3>Меню лидера</h3><p>Отдельное окно выбора фракции, ввод ID игрока и номера телефона, отправка сообщения о назначении лидера.</p></div>
+            <div class="feature-card"><div class="feature-icon">05</div><h3>Логи наказаний</h3><p>Сохранение действий в лог, поиск по логам, отображение времени/фракции/действия/цели, очистка логов.</p></div>
+            <div class="feature-card"><div class="feature-icon">06</div><h3>Статистика админа</h3><p>Счётчики за день и за неделю: Warn, Ban, Nepriezd и общее количество действий.</p></div>
+            <div class="feature-card"><div class="feature-icon">07</div><h3>Заметки</h3><p>Встроенное окно заметок для администрации с сохранением в файл (можно хранить правила/шаблоны/напоминания).</p></div>
+            <div class="feature-card"><div class="feature-icon">08</div><h3>Правила проекта</h3><p>Окно с правилами прямо в скрипте — удобно смотреть во время работы.</p></div>
+            <div class="feature-card"><div class="feature-icon">09</div><h3>Настройки</h3><p>Прозрачность окна, прозрачность фона, масштаб интерфейса, режим стримера, сохранение настроек.</p></div>
+            <div class="feature-card"><div class="feature-icon">10</div><h3>Языки интерфейса</h3><p>Переключение языка RU / EN / UK прямо в меню. Тексты интерфейса меняются под выбранный язык.</p></div>
+            <div class="feature-card"><div class="feature-icon">11</div><h3>Горячая клавиша</h3><p>Открытие меню по настраиваемой горячей клавише.</p></div>
+            <div class="feature-card"><div class="feature-icon">12</div><h3>Удобный UI</h3><p>Современное тёмное меню, быстрые вкладки, статус действий, компактные панели и аккуратные кнопки.</p></div>
+          </div>
+
+          <div class="showcase-panel">
+            <div class="showcase-media" style="background-image:url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1600&q=80');">
+              <div class="showcase-media-overlay"></div>
+              <div class="showcase-badge">MOONLOADER • LUA • SA-MP</div>
+            </div>
+            <div class="showcase-info">
+              <p class="section-kicker">КОМАНДЫ И ДЕЙСТВИЯ</p>
+              <h3>БЫСТРАЯ РАБОТА АДМИНА</h3>
+              <p>CrimeHelp уменьшает рутину: не нужно вручную печатать одно и то же. Нажал кнопку — команда отправилась, действие записалось в лог, статистика обновилась.</p>
+              <ul class="check-list">
+                <li><span class="check">✓</span> Варн / Бан / Неприезд по фракциям</li>
+                <li><span class="check">✓</span> Капты/территории (1/4, 2/4, 3/4, 4/4, 1/2, 2/2)</li>
+                <li><span class="check">✓</span> Логи + поиск + очистка</li>
+                <li><span class="check">✓</span> Статистика за день/неделю</li>
+                <li><span class="check">✓</span> Заметки и правила внутри скрипта</li>
+                <li><span class="check">✓</span> Сохранение настроек</li>
+              </ul>
+              <div class="showcase-actions">
+                <a class="btn btn-outline" href="#download" data-route="download">Как установить</a>
+                <a class="btn btn-ghost" href="https://github.com/meowhelp/crimehelp" target="_blank" rel="noopener">GitHub проекта</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="page" id="page-download">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">СКАЧИВАНИЕ</p>
+          <h2 class="section-title">СКАЧАТЬ <span class="accent">CRIMEHELP</span></h2>
+          <p class="section-lead">Актуальная версия CrimeHelp публикуется на GitHub. Скачивание и обновления — в одном месте.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container">
+          <div class="download-layout">
+            <div class="panel-glass download-card">
+              <div class="download-version" id="downloadVersionBadge">GitHub Release</div>
+              <h3 class="download-title">CrimeHelp.lua</h3>
+              <p class="muted-note" style="font-size:15px;line-height:1.8;">Lua-скрипт для SA-MP (MoonLoader) для работы администрации с гетто, мафиями и байкерами.</p>
+              <div class="download-meta">
+                <span class="badge orange">MoonLoader</span>
+                <span class="badge">Lua</span>
+                <span class="badge">SA-MP</span>
+                <span class="badge">RU/EN/UK</span>
+              </div>
+              <a class="btn btn-primary btn-lg btn-block" id="downloadScriptBtn" href="https://github.com/meowhelp/crimehelp/releases/latest" target="_blank" rel="noopener">Скачать</a>
+              <p class="muted-note" style="margin-top:14px;">Кнопка ведёт на GitHub проекта. Там же доступны релизы и обновления.</p>
+              <p class="muted-note" style="margin-top:8px;"><a id="downloadRepoLink" href="https://github.com/meowhelp/crimehelp" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Открыть репозиторий на GitHub</a></p>
+            </div>
+            <div class="panel-glass install-card">
+              <h3>Как установить</h3>
+              <ol class="steps-list">
+                <li><span class="step-num">1</span><div><strong>Скачай скрипт</strong><p>Скачай <code>CrimeHelp.lua</code> из релиза на GitHub.</p></div></li>
+                <li><span class="step-num">2</span><div><strong>Положи в MoonLoader</strong><p>Перемести файл в папку <code>moonloader</code> в директории GTA San Andreas.</p></div></li>
+                <li><span class="step-num">3</span><div><strong>Запусти игру</strong><p>Зайди в SA-MP — скрипт загрузится автоматически вместе с MoonLoader.</p></div></li>
+                
+              </ol>
+              <div class="install-note">
+                <strong>Нужно:</strong> установленный MoonLoader и библиотеки, которые использует скрипт (imgui, inicfg, rkeys и т.д.).
+              </div>
+            </div>
+          </div>
+          <div class="version-history" id="siteVersions"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- FAQ -->
+    <section class="page" id="page-faq">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">FAQ</p>
+          <h2 class="section-title">ЧАСТЫЕ <span class="accent">ВОПРОСЫ</span></h2>
+          <p class="section-lead">Ответы по установке, запуску и использованию CrimeHelp.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container">
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- NEWS -->
+    <section class="page" id="page-news">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">НОВОСТИ</p>
+          <h2 class="section-title">НОВОСТИ <span class="accent">ПРОЕКТА</span></h2>
+          <p class="section-lead">Обновления, гайды и анонсы CrimeHelp — всё, что происходит с проектом.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container" id="newsContent">
+          <div class="news-list" id="newsListDynamic"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- BUG TRACKER -->
+    <section class="page" id="page-bugs">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">БАГ-ТРЕКЕР</p>
+          <h2 class="section-title">СООБЩИТЬ О <span class="accent">БАГЕ</span></h2>
+          <p class="section-lead">Нашёл ошибку или есть идея? Напиши сюда. Сообщения сохраняются на этом устройстве.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container discussion-layout">
+          <div class="discussion-main">
+            <div class="panel-glass compose-card">
+              <div class="compose-head">
+                <h3>Новый отчёт</h3>
+                <span class="muted-note">Опиши баг или предложение</span>
+              </div>
+              <div class="compose-body">
+                <div class="form-group">
+                  <label class="label" for="bugTitle">Заголовок (необязательно)</label>
+                  <input id="bugTitle" class="input" type="text" placeholder="Коротко о проблеме" maxlength="80" />
+                </div>
+                <div class="form-group">
+                  <label class="label" for="bugNick">Ник (необязательно)</label>
+                  <input id="bugNick" class="input" type="text" placeholder="Введите никнейм" />
+                </div>
+                <div class="form-group">
+                  <label class="label" for="bugType">Тип</label>
+                  <select id="bugType" class="input">
+                    <option value="Баг">Баг</option>
+                    <option value="Идея">Идея</option>
+                    <option value="Вопрос">Вопрос</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="label" for="bugText">Описание</label>
+                  <textarea id="bugText" class="input textarea" placeholder="Что случилось? Как повторить? Что ожидал?" maxlength="800"></textarea>
+                </div>
+                <div class="compose-footer">
+                  <span class="char-count"><span id="bugCharCount">0</span>/800</span>
+                  <button class="btn btn-primary" id="submitBugBtn">Отправить</button>
+                </div>
+                <div class="form-message" id="bugMsg"></div>
+              </div>
+            </div>
+            <div class="posts-list" id="bugsList"></div>
+          </div>
+          <aside class="discussion-side">
+            <div class="panel-glass side-card">
+              <h3>Как писать баг-репорт</h3>
+              <ul class="simple-list">
+                <li>Что именно не работает.</li>
+                <li>Какая версия скрипта.</li>
+                <li>Что ты нажал/сделал перед багом.</li>
+                <li>Скрин/видео (если есть).</li>
+              </ul>
+            </div>
+            <div class="panel-glass side-card">
+              <h3>Быстрые ссылки</h3>
+              <a class="btn btn-ghost btn-block" href="#faq" data-route="faq">Открыть FAQ</a>
+              <div style="height:10px"></div>
+              <a class="btn btn-ghost btn-block" href="https://github.com/meowhelp/crimehelp/issues" target="_blank" rel="noopener">Issues на GitHub</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <!-- STATS -->
+    <section class="page" id="page-stats">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">СТАТИСТИКА</p>
+          <h2 class="section-title">СТАТИСТИКА <span class="accent">GITHUB</span></h2>
+          <p class="section-lead">Живая статистика проекта CrimeHelp прямо с GitHub: релизы, скачивания, звёзды и активность репозитория.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container">
+          <div class="panel-glass stats-config stats-config-compact">
+            <div class="stats-config-row">
+              <div>
+                <h3 style="margin:0 0 6px;">Источник: GitHub</h3>
+                <p class="muted-note" style="margin:0;">Данные загружаются из репозитория <a id="ghRepoLinkInline" href="https://github.com/meowhelp/crimehelp" target="_blank" rel="noopener" style="color:var(--accent)">meowhelp/crimehelp</a>.</p>
+              </div>
+              <div class="stats-config-controls stats-config-controls-right">
+                <button class="btn btn-primary" id="loadGithubStatsBtn">Обновить статистику</button>
+              </div>
+            </div>
+            <div class="form-message" id="githubStatsMsg"></div>
+          </div>
+
+          <div class="github-stats-grid" id="githubStatsGrid">
+            <div class="panel-glass gh-stat"><span class="gh-stat-label">Скачивания (релизы)</span><strong class="gh-stat-value" id="ghDownloads">—</strong></div>
+            <div class="panel-glass gh-stat"><span class="gh-stat-label">Звёзды</span><strong class="gh-stat-value" id="ghStars">—</strong></div>
+            <div class="panel-glass gh-stat"><span class="gh-stat-label">Форки</span><strong class="gh-stat-value" id="ghForks">—</strong></div>
+            <div class="panel-glass gh-stat"><span class="gh-stat-label">Открытые issues</span><strong class="gh-stat-value" id="ghIssues">—</strong></div>
+          </div>
+
+          <div class="github-panels">
+            <div class="panel-glass side-card">
+              <h3>Информация о репозитории</h3>
+              <div class="repo-info" id="repoInfo">
+                <div class="wanted-row"><span>Репозиторий</span><strong id="ghRepoName">—</strong></div>
+                <div class="wanted-row"><span>Последний релиз</span><strong id="ghLatestRelease">—</strong></div>
+                <div class="wanted-row"><span>Последнее обновление</span><strong id="ghUpdated">—</strong></div>
+                <div class="wanted-row"><span>Последний push</span><strong id="ghPushed">—</strong></div>
+                <div class="wanted-row"><span>Ссылка</span><strong><a id="ghLink" href="https://github.com/meowhelp/crimehelp" target="_blank" rel="noopener" style="color:var(--accent)">Открыть GitHub</a></strong></div>
+              </div>
+            </div>
+            <div class="panel-glass side-card">
+              <h3>Релизы GitHub</h3>
+              <div id="ghReleases" class="releases-list">
+                <div class="muted-note">Загружаю данные с GitHub...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TEAM -->
+    <section class="page" id="page-team">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">КОМАНДА</p>
+          <h2 class="section-title">КТО ДЕЛАЕТ <span class="accent">CRIMEHELP</span></h2>
+          <p class="section-lead">Люди, которые работают над скриптом, тестируют и развивают его.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container">
+          <div class="team-grid" id="teamGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- DISCUSSION -->
+    <section class="page" id="page-discussion">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">ОБСУЖДЕНИЕ</p>
+          <h2 class="section-title">ОБСУЖДЕНИЕ <span class="accent">СКРИПТА</span></h2>
+          <p class="section-lead">Вопросы, идеи, отзывы и предложения по CrimeHelp.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container discussion-layout">
+          <div class="discussion-main">
+            <div class="panel-glass compose-card">
+              <div class="compose-head">
+                <h3>Новое сообщение</h3>
+                <span class="muted-note" id="composeHint">Войди, чтобы писать в обсуждение</span>
+              </div>
+              <div class="compose-body">
+                <textarea id="postInput" class="input textarea" placeholder="Напиши сообщение по скрипту..." maxlength="500"></textarea>
+                <div class="compose-footer">
+                  <span class="char-count"><span id="postCharCount">0</span>/500</span>
+                  <button class="btn btn-primary" id="publishPostBtn">Опубликовать</button>
+                </div>
+              </div>
+            </div>
+            <div class="posts-list" id="postsList"></div>
+          </div>
+
+          <aside class="discussion-side">
+            <div class="panel-glass side-card">
+              <h3>Правила обсуждения</h3>
+              <ul class="simple-list">
+                <li>Пиши по теме скрипта.</li>
+                <li>Без оскорблений и флуда.</li>
+                <li>Баг-репорт — лучше в баг-трекер.</li>
+                <li>Идеи и предложения приветствуются.</li>
+              </ul>
+            </div>
+            <div class="panel-glass side-card">
+              <h3>Команда</h3>
+              <div class="mini-team" id="miniTeam"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="page" id="page-admin">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">УПРАВЛЕНИЕ</p>
+          <h2 class="section-title">АДМИН <span class="accent">ПАНЕЛЬ</span></h2>
+          <p class="section-lead">Управление версиями, новостями, FAQ и заявками баг-трекера. Изменения сохраняются в этом браузере и сразу видны на сайте.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container">
+          <div class="panel-glass admin-login-card" id="adminLoginCard">
+            <h3 style="margin:0 0 8px;">Вход в админ-панель</h3>
+            <p class="muted-note" style="margin:0 0 18px;">Введи пароль администратора сайта.</p>
+            <div class="admin-login-row">
+              <input id="adminPasswordInput" class="input" type="password" placeholder="Введите пароль" autocomplete="current-password" />
+              <button class="btn btn-primary" id="adminLoginBtn">Войти</button>
+            </div>
+            <div class="form-message" id="adminLoginMsg"></div>
+          </div>
+
+          <div id="adminPanel" class="hidden">
+            <div class="admin-toolbar">
+              <div>
+                <h3 style="margin:0;">Управление сайтом</h3>
+                <p class="muted-note" style="margin:6px 0 0;">Версии, новости, FAQ, баги и архив — в одном месте.</p>
+              </div>
+              <button class="btn btn-ghost" id="adminLogoutBtn">Выйти</button>
+            </div>
+            <div class="admin-tabs">
+              <button class="admin-tab active" data-admin-tab="versions">Версии</button>
+              <button class="admin-tab" data-admin-tab="news">Новости</button>
+              <button class="admin-tab" data-admin-tab="faq">FAQ</button>
+              <button class="admin-tab" data-admin-tab="bugs">Баги</button>
+              <button class="admin-tab" data-admin-tab="archive">Архив</button>
+              <button class="admin-tab" data-admin-tab="reports">Жалобы</button>
+              <button class="admin-tab admin-super-only hidden" data-admin-tab="access">Права</button>
+            </div>
+            <div class="admin-tab-content active" id="admin-tab-versions">
+              <div class="admin-list-head"><h4>Версии скрипта</h4><button class="btn btn-primary btn-sm" id="adminAddVersionBtn">Добавить версию</button></div>
+              <div class="admin-list" id="adminVersionsList"></div>
+            </div>
+            <div class="admin-tab-content" id="admin-tab-news">
+              <div class="admin-list-head"><h4>Новости</h4><button class="btn btn-primary btn-sm" id="adminAddNewsBtn">Добавить новость</button></div>
+              <div class="admin-list" id="adminNewsList"></div>
+            </div>
+            <div class="admin-tab-content" id="admin-tab-faq">
+              <div class="admin-list-head"><h4>FAQ</h4><button class="btn btn-primary btn-sm" id="adminAddFaqBtn">Добавить вопрос</button></div>
+              <div class="admin-list" id="adminFaqList"></div>
+            </div>
+            <div class="admin-tab-content" id="admin-tab-bugs">
+              <div class="admin-list-head"><h4>Активные заявки</h4><span class="muted-note">Из баг-трекера</span></div>
+              <div class="admin-list" id="adminBugsList"></div>
+            </div>
+            <div class="admin-tab-content" id="admin-tab-archive">
+              <div class="admin-list-head"><h4>Архив заявок</h4><span class="muted-note">Можно восстановить обратно</span></div>
+              <div class="admin-list" id="adminArchiveList"></div>
+            </div>
+            <div class="admin-tab-content" id="admin-tab-reports">
+              <div class="admin-list-head"><h4>Жалобы пользователей</h4><span class="muted-note">Из профилей участников</span></div>
+              <div class="admin-list" id="adminReportsList"></div>
+            </div>
+            <div class="admin-tab-content" id="admin-tab-access">
+              <div class="admin-list-head"><h4>Права администратора</h4><button class="btn btn-primary btn-sm" id="adminGrantBtn">Выдать права</button></div>
+              <p class="muted-note" style="margin:0 0 14px;">Выбери пользователя и разделы, с которыми он будет работать. Раздел «Права» доступен только главному администратору.</p>
+              <div class="form-message" id="adminAccessMsg"></div>
+              <div class="admin-list" id="adminAccessList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="page-profile">
+      <section class="section section-dark page-hero-sm">
+        <div class="container">
+          <p class="section-kicker">ПРОФИЛЬ</p>
+          <h2 class="section-title">ТВОЙ <span class="accent">ПРОФИЛЬ</span></h2>
+          <p class="section-lead">Профиль пользователя, подписки и настройки.</p>
+        </div>
+      </section>
+      <section class="section section-darker">
+        <div class="container profile-layout">
+          <div class="panel-glass profile-card" id="profileCard"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner footer-inner-compact">
+      <div class="footer-brand-wrap">
+        <div class="footer-brand">CRIME<span class="accent">HELP</span></div>
+        <p class="footer-tag">Lua-скрипт для администрации SA-MP</p>
+      </div>
+      <div class="footer-copy">© <span id="year"></span> CrimeHelp</div>
+    </div>
+  </footer>
+
+  <!-- ADMIN FORM MODAL -->
+  <div class="modal" id="adminModal" aria-hidden="true">
+    <div class="modal-backdrop" id="adminModalBackdrop"></div>
+    <div class="modal-dialog panel-glass admin-modal-dialog">
+      <button class="modal-close" id="adminModalClose" aria-label="Закрыть">×</button>
+      <h3 class="modal-title" id="adminModalTitle" style="font-size:42px;">Форма</h3>
+      <div id="adminModalFields" style="margin-top:18px;"></div>
+      <div class="admin-form-actions">
+        <button class="btn btn-ghost" id="adminModalCancel">Отмена</button>
+        <button class="btn btn-primary" id="adminModalSaveBtn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE SETTINGS MODAL -->
+  <div class="modal" id="profileSettingsModal" aria-hidden="true">
+    <div class="modal-backdrop" id="profileSettingsBackdrop"></div>
+    <div class="modal-dialog panel-glass profile-settings-dialog">
+      <button class="modal-close" id="profileSettingsClose" aria-label="Закрыть">×</button>
+      <h3 class="modal-title">Настройки профиля</h3>
+      <p class="modal-sub">Измени статус, аватар или пароль. Настройки доступны только владельцу аккаунта.</p>
+      <div class="form-group">
+        <label class="label" for="profileStatusInput">Статус / о себе</label>
+        <textarea id="profileStatusInput" class="input textarea small" maxlength="160" placeholder="Например: Тестирую CrimeHelp..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="label" for="profileAvatarFile">Загрузить аватар с устройства</label>
+        <input id="profileAvatarFile" class="input" type="file" accept="image/*" />
+        <p class="muted-note" style="margin-top:8px;">Изображения сжимаются автоматически. Максимальный размер файла — 5 МБ.</p>
+      </div>
+      <input id="profileAvatarInput" type="hidden" />
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="saveProfileBtn">Сохранить профиль</button>
+        <button class="btn btn-ghost" id="removeAvatarBtn" type="button">Убрать аватар</button>
+        <button class="btn btn-ghost" id="removeBannerBtn" type="button">Убрать баннер</button>
+      </div>
+      <div class="form-message" id="profileMsg"></div>
+      <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);">
+        <h3 style="margin:0 0 8px;font-size:24px;">Смена пароля</h3>
+        <p class="muted-note">Пароль хранится в зашифрованном виде и нигде не показывается.</p>
+        <div class="form-group">
+          <label class="label" for="passCurrent">Текущий пароль</label>
+          <input id="passCurrent" class="input" type="password" autocomplete="current-password" />
+        </div>
+        <div class="form-group">
+          <label class="label" for="passNew">Новый пароль</label>
+          <input id="passNew" class="input" type="password" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label class="label" for="passNew2">Повторите новый пароль</label>
+          <input id="passNew2" class="input" type="password" autocomplete="new-password" />
+        </div>
+        <button class="btn btn-primary" id="changePassBtn" type="button">Изменить пароль</button>
+        <div class="form-message" id="passMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="modal" id="reportModal" aria-hidden="true">
+    <div class="modal-backdrop" id="reportModalBackdrop"></div>
+    <div class="modal-dialog panel-glass">
+      <button class="modal-close" id="reportModalClose" aria-label="Закрыть">×</button>
+      <h3 class="modal-title">Жалоба</h3>
+      <p class="modal-sub">Жалоба на <strong id="reportTargetName"></strong> будет отправлена администрации сайта.</p>
+      <div class="form-group">
+        <label class="label" for="reportReason">Причина жалобы</label>
+        <textarea id="reportReason" class="input textarea small" rows="5" maxlength="1000" placeholder="Опиши, что произошло..."></textarea>
+      </div>
+      <div class="form-message" id="reportMsg"></div>
+      <div class="admin-form-actions">
+        <button class="btn btn-ghost" id="reportModalCancel">Отмена</button>
+        <button class="btn btn-primary" id="reportModalSubmit">Отправить жалобу</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS ARTICLE MODAL -->
+  <div class="modal" id="newsModal" aria-hidden="true">
+    <div class="modal-backdrop" id="newsModalBackdrop"></div>
+    <div class="modal-dialog panel-glass">
+      <button class="modal-close" id="newsModalClose" aria-label="Закрыть">×</button>
+      <div id="newsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-backdrop" id="authModalBackdrop"></div>
+    <div class="modal-dialog panel-glass">
+      <button class="modal-close" id="authModalClose" aria-label="Закрыть">×</button>
+      <div class="modal-head">
+        <p class="section-kicker">CRIMEHELP</p>
+        <h3 class="modal-title">Аккаунт</h3>
+        <p class="modal-sub">Войди или зарегистрируйся, чтобы пользоваться профилем и обсуждением.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Вход</button>
+        <button class="auth-tab" data-auth-tab="register">Регистрация</button>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label class="label" for="loginNick">Никнейм</label>
+          <input class="input" id="loginNick" type="text" placeholder="Введите никнейм" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label class="label" for="loginPass">Пароль</label>
+          <input class="input" id="loginPass" type="password" placeholder="Введите пароль" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Войти</button>
+        <div class="form-message" id="loginMsg"></div>
+      </form>
+
+      <form class="auth-form hidden" id="registerForm">
+        <div class="form-group">
+          <label class="label" for="regNick">Никнейм</label>
+          <input class="input" id="regNick" type="text" placeholder="Введите никнейм" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label class="label" for="regPass">Пароль</label>
+          <input class="input" id="regPass" type="password" placeholder="Минимум 4 символа" autocomplete="new-password" required />
+        </div>
+        <div class="form-group">
+          <label class="label" for="regPass2">Повтор пароля</label>
+          <input class="input" id="regPass2" type="password" placeholder="Повтори пароль" autocomplete="new-password" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Создать аккаунт</button>
+        <div class="form-message" id="regMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js?v=14"></script>
+</body>
+</html>
