@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CrimeHelp — SA-MP скрипт для админов</title>
   <meta name="description" content="CrimeHelp — Lua скрипт для администрации SA-MP (Ghetto / Mafia / Bikers). Команды, наказания, логи, статистика, заметки." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1219'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23ff8a1f'%3ECH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=17" />
   <script>
     (function () {
       document.addEventListener('contextmenu', function (e) {
@@ -45,55 +46,106 @@
   <div class="bg-noise"></div>
   <div class="scanlines"></div>
 
-  <header class="topbar">
-    <a class="brand brand-logo" href="#home" data-route="home" aria-label="CrimeHelp">
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <header class="mobile-topbar" id="mobileTopbar">
+    <a class="brand brand-logo brand-compact" href="#home" data-route="home" aria-label="CrimeHelp">
       <span class="brand-emblem" aria-hidden="true">
         <span class="brand-emblem-core">CH</span>
         <span class="brand-emblem-glow"></span>
       </span>
       <span class="brand-text">
         <strong class="brand-word">CRIME<span>HELP</span></strong>
-        <small class="brand-tagline">SA-MP <i></i> MOONLOADER</small>
       </span>
     </a>
-
-    <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Меню">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="nav" id="mainNav">
-      <a href="#home" data-route="home" class="nav-link active">Главная</a>
-      <a href="#features" data-route="features" class="nav-link">Функции</a>
-      <a href="#download" data-route="download" class="nav-link">Скачать</a>
-      <a href="#faq" data-route="faq" class="nav-link">FAQ</a>
-      <a href="#news" data-route="news" class="nav-link">Новости</a>
-      <a href="#bugs" data-route="bugs" class="nav-link">Баг-трекер</a>
-      <a href="#stats" data-route="stats" class="nav-link">Статистика</a>
-      <a href="#team" data-route="team" class="nav-link">Команда</a>
-      <a href="#discussion" data-route="discussion" class="nav-link">Обсуждение</a>
-      <a href="#profile" data-route="profile" class="nav-link auth-only hidden">Профиль</a>
-      <a href="#admin" data-route="admin" class="nav-link admin-only hidden" id="adminNavLink">Админ</a>
-    </nav>
-
-    <div class="topbar-actions">
-      <div class="user-chip guest-only" id="guestChip">
-        <span class="dot"></span>
-        <span>Гость</span>
-      </div>
-
-      <button class="btn btn-ghost guest-only" id="openLoginBtn">Войти</button>
-      <button class="btn btn-primary guest-only" id="openRegisterBtn">Регистрация</button>
-
-      <button class="user-chip auth-only hidden user-chip-btn" id="userChipBtn" title="Открыть профиль">
-        <span class="user-chip-avatar" id="userChipAvatar">D</span>
-        <span class="user-chip-meta">
-          <span id="userChipName">User</span>
-          <small id="userChipRole">Role</small>
-        </span>
+    <div class="mobile-topbar-right">
+      <span class="online-pill" title="Пользователей онлайн">
+        <span class="live-dot" id="onlineDotMobile"></span>
+        <span class="online-pill-label">Онлайн</span>
+        <b id="onlineCountMobile">—</b>
+      </span>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
-      <button class="btn btn-ghost auth-only hidden" id="logoutBtn">Выйти</button>
     </div>
   </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и онлайн">
+    <div class="sidebar-head">
+      <a class="brand brand-logo" href="#home" data-route="home" aria-label="CrimeHelp">
+        <span class="brand-emblem" aria-hidden="true">
+          <span class="brand-emblem-core">CH</span>
+          <span class="brand-emblem-glow"></span>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-word">CRIME<span>HELP</span></strong>
+          <small class="brand-tagline">SA-MP <i></i> MOONLOADER</small>
+        </span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Закрыть меню">×</button>
+    </div>
+
+    <div class="sidebar-scroll">
+      <div class="sidebar-meta">
+        <span class="version-tag">v1.0.3</span>
+        <span class="sidebar-meta-text">Lua · MoonLoader · SA-MP</span>
+      </div>
+
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта">
+        <p class="nav-group-label">Разделы</p>
+        <a href="#home" data-route="home" class="nav-link active"><span class="nav-idx">01</span><span class="nav-label">Главная</span></a>
+        <a href="#features" data-route="features" class="nav-link"><span class="nav-idx">02</span><span class="nav-label">Функции</span></a>
+        <a href="#download" data-route="download" class="nav-link"><span class="nav-idx">03</span><span class="nav-label">Скачать</span></a>
+        <a href="#faq" data-route="faq" class="nav-link"><span class="nav-idx">04</span><span class="nav-label">FAQ</span></a>
+        <a href="#news" data-route="news" class="nav-link"><span class="nav-idx">05</span><span class="nav-label">Новости</span></a>
+        <a href="#bugs" data-route="bugs" class="nav-link"><span class="nav-idx">06</span><span class="nav-label">Баг-трекер</span></a>
+        <a href="#stats" data-route="stats" class="nav-link"><span class="nav-idx">07</span><span class="nav-label">Статистика</span></a>
+        <a href="#team" data-route="team" class="nav-link"><span class="nav-idx">08</span><span class="nav-label">Команда</span></a>
+        <a href="#discussion" data-route="discussion" class="nav-link"><span class="nav-idx">09</span><span class="nav-label">Обсуждение</span></a>
+        <p class="nav-group-label nav-group-account auth-only hidden">Аккаунт</p>
+        <a href="#profile" data-route="profile" class="nav-link auth-only hidden"><span class="nav-idx">10</span><span class="nav-label">Профиль</span></a>
+        <a href="#admin" data-route="admin" class="nav-link admin-only hidden" id="adminNavLink"><span class="nav-idx">11</span><span class="nav-label">Админ</span></a>
+      </nav>
+
+      <section class="online-card" id="onlineCard" aria-label="Пользователи онлайн">
+        <div class="online-head">
+          <span class="online-head-title"><span class="live-dot" id="onlineDot"></span>Онлайн сейчас</span>
+          <span class="online-count" id="onlineCount">—</span>
+        </div>
+        <div class="online-summary" id="onlineSummary">Подключение к сети…</div>
+        <div class="online-list" id="onlineList" aria-live="polite">
+          <div class="online-empty">Подключаемся к онлайн-списку…</div>
+        </div>
+        <div class="online-foot">
+          <span class="online-state" id="onlineConnState"><i></i>Подключение…</span>
+          <span class="online-realtime">Realtime</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="sidebar-auth">
+      <div class="sidebar-guest guest-only">
+        <div class="user-chip guest-chip" id="guestChip">
+          <span class="dot"></span>
+          <span class="guest-chip-main">Гость<small>Войди, чтобы открыть профиль</small></span>
+        </div>
+        <div class="sidebar-auth-actions">
+          <button class="btn btn-ghost guest-only" id="openLoginBtn" type="button">Войти</button>
+          <button class="btn btn-primary guest-only" id="openRegisterBtn" type="button">Регистрация</button>
+        </div>
+      </div>
+      <div class="sidebar-user auth-only hidden">
+        <button class="user-chip auth-only hidden user-chip-btn" id="userChipBtn" title="Открыть профиль" type="button">
+          <span class="user-chip-avatar" id="userChipAvatar">D</span>
+          <span class="user-chip-meta">
+            <span id="userChipName">User</span>
+            <small id="userChipRole">Role</small>
+          </span>
+        </button>
+        <button class="btn btn-ghost auth-only hidden" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </div>
+  </aside>
 
   <main>
     <!-- HOME -->
@@ -803,6 +855,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
